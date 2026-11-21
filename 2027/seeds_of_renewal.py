@@ -33,14 +33,21 @@ async def mission(pd, yaw):
     db.settings(*DRIVE)
 
     # ---------
-    await db.straight(350)
-    await pd.action_left.run_angle(200,120)
-    db.settings(*FAST)      
-    await db.straight(-100)
-    await db.straight(150)
+    # await db.straight(350)
+    # await pd.action_left.run_angle(200,120)
+    # db.settings(*FAST)      
+    # await db.straight(-100)
+    # await db.straight(150)
 
-    await db.straight(-300)
-    await pd.action_left.run_angle(500, -200)
+    # await db.straight(-300)
+    # await pd.action_left.run_angle(500, -200)
+    await db.straight(400)
+    db.settings(*FAST)
+    await db.straight(100)
+    await pd.action_right.run_angle(1000, 250)
+    await wait(300)
+    await pd.action_right.run_angle(1000, -250)
+
     # ---------
 
     print("Run took " + str(watch.time() / 1000) + " seconds.")
