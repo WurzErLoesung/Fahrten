@@ -1,5 +1,5 @@
 """Mission template."""
-
+# :P 
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Stop
 from pybricks.tools import StopWatch, multitask, run_task, wait
@@ -50,7 +50,7 @@ async def mission(pd, yaw):
     # ---------
     # 13,495s
     print("Run took " + str(watch.time() / 1000) + " seconds.")
-
+# :P
 
 def main():
     hub = PrimeHub()

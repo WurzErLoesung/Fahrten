@@ -25,7 +25,7 @@ async def delayed(ms, make_coro):
     await wait(ms)
     await make_coro()
 
-
+# :P
 async def mission(pd, yaw):
     db, arm = pd.drive_base, pd.action_left
     watch = StopWatch()
@@ -34,7 +34,7 @@ async def mission(pd, yaw):
 
     # ---------
     await db.straight(650)
-    await yaw(52)
+    await yaw(49)
     await pd.action_right.run_angle(600, 420)
     await yaw(90)
     db.settings(*FAST)

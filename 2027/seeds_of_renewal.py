@@ -11,7 +11,7 @@ MAX_VOLTAGE = 7000
 USE_GYRO = True
 DRIVE = (500, (400, 400), 300, (500, 500))   # speed, accel, turn_rate, turn_accel
 FAST = (977, 977)
-
+SLOW = (50,50)
 YAW = dict(
     min_velocity=50,
     max_velocity=500,
@@ -33,14 +33,14 @@ async def mission(pd, yaw):
     db.settings(*DRIVE)
 
     # ---------
-    await db.straight(350)
-    await pd.action_left.run_angle(200,120)
-    db.settings(*FAST)      
-    await db.straight(-100)
-    await db.straight(150)
-
-    await db.straight(-300)
-    await pd.action_left.run_angle(500, -200)
+    await db.straight(250)
+    db.settings(*SLOW)
+    await db.straight(50)
+    await pd.action_right.run_angle(400, 260)
+    await wait(500)
+    await pd.action_right.run_angle(250, -250)
+    db.settings(*FAST)
+    await db.straight(-500)
     # ---------
 
     print("Run took " + str(watch.time() / 1000) + " seconds.")

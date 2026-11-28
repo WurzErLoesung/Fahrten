@@ -1,5 +1,5 @@
 """Mission template."""
-
+# :P  Diese Fahrt ist gut zum vorzeigen
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Stop
 from pybricks.tools import StopWatch, multitask, run_task, wait
@@ -37,11 +37,11 @@ async def mission(pd, yaw):
     await db.straight(350)
     await yaw(100)
     await db.straight(200)
-    await yaw(110)
-    await db.straight(130)
+    await yaw(112) #110
+    await db.straight(135) #130
     await yaw(90)
     db.settings(*FAST)
-    await db.straight(150) #bei der Forschungstation
+    await db.straight(155) #bei der Forschungstation
     db.settings(*DRIVE)
     await multitask(pd.action_left.run_angle(450, 300), pd.action_right.run_angle(-200, 110)) #left one (500, 250); right one (-200;110)
     await multitask(pd.action_left.run_angle(-300, 250), pd.action_right.run_angle(300, 110))
@@ -59,7 +59,7 @@ async def mission(pd, yaw):
     db.settings(*DRIVE)
     await db.straight(-150)
     await yaw(98)
-    await db.straight(162) #165
+    await db.straight(166) #162 #165
     await yaw(-2)
     await pd.action_right.run_angle(-300, 55) #55
     await db.straight(-110)

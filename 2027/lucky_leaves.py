@@ -9,7 +9,7 @@ from yaw import Yaw
 
 MAX_VOLTAGE = 7000
 USE_GYRO = True
-DRIVE = (500, (400, 400), 300, (500, 500))   # speed, accel, turn_rate, turn_accel
+DRIVE = (400, (400, 400), 300, (400, 400))   # speed, accel, turn_rate, turn_accel
 FAST = (977, 977)
 
 YAW = dict(
@@ -39,9 +39,10 @@ async def mission(pd, yaw):
     #await yaw(-46) # 2. teil des flex (funktiert aber nicht)
     db.settings(200,200)
     await db.straight(270)
-    await yaw(-95)
-    await pd.action_right.run_angle(500, 47) #55 + 45 sagt Simon + 40 sagt Tkeo + Kompromiss 45
-    await db.straight(-42) #47
+    await yaw(-95) #95
+    await pd.action_right.run_angle(500, 49) # 47 #55 + 45 sagt Simon + 40 sagt Tkeo + Kompromiss 45
+    await wait (50)
+    await db.straight(-40) #42
     await pd.action_right.run_angle(500, 200)
     await yaw(178) #-182
     db.settings(*DRIVE)

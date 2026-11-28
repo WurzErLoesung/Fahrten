@@ -1,5 +1,5 @@
 """Mission template."""
-
+# :P
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Stop
 from pybricks.tools import StopWatch, multitask, run_task, wait

@@ -33,7 +33,7 @@ async def mission(pd, yaw):
     db.settings(*DRIVE)
 
     # ---------
-    # Code here
+    # code here
     # ---------
 
     print("Run took " + str(watch.time() / 1000) + " seconds.")
