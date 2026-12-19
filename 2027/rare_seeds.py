@@ -9,7 +9,7 @@ from yaw import Yaw
 
 MAX_VOLTAGE = 7000
 USE_GYRO = True
-DRIVE = (500, (400, 400), 600, (500, 500))   # speed, accel, turn_rate, turn_accel
+DRIVE = (500, (400, 800), 600, (500, 500))   # speed, accel, turn_rate, turn_accel
 
 YAW = dict(
     min_velocity=50,

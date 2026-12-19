@@ -9,7 +9,7 @@ from yaw import Yaw
 
 MAX_VOLTAGE = 7000
 USE_GYRO = True
-DRIVE = (500, 300, 300, 500)   # speed, accel, turn_rate, turn_accel
+DRIVE = (500, (400, 800), 300, 500)   # speed, accel, turn_rate, turn_accel
 FAST = (977, 977)
 
 YAW = dict(
@@ -38,7 +38,7 @@ async def mission(pd, yaw):
     await pd.action_left.run_angle(500, 300)
     #await yaw(1) #0 (Stimmungsschwankungen)
     #await wait(50)
-    pd.action_left.run_angle(750, 50)
+    await pd.action_left.run_angle(750, 50)
     db.settings(400, 300)
     await multitask(db.straight(163), delayed(100, lambda:pd.action_left.run_angle(200, -210)))
     db.settings(*FAST)

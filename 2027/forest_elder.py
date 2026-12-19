@@ -9,8 +9,8 @@ from yaw import Yaw
 
 MAX_VOLTAGE = 7000
 USE_GYRO = True
-DRIVE = (500, (400, 400), 300, (500, 500))   # speed, accel, turn_rate, turn_accel
-
+DRIVE = (500, (400, 800), 300, (500, 500))   # speed, accel, turn_rate, turn_accel
+FAST = (977, 977)
 YAW = dict(
     min_velocity=50,
     max_velocity=400,
@@ -46,6 +46,7 @@ async def mission(pd, yaw):
     await db.straight(165)
     await pd.action_left.run_angle(-150, 105)
     await yaw(-40)
+    db.settings(*FAST)
     await db.straight(-500)
     # ---------
     # 13,495s
