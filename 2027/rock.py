@@ -34,13 +34,13 @@ async def mission(pd, yaw):
 
     # ---------
     await multitask(db.straight(450), delayed(1100, lambda: pd.action_left.run_angle(170, -170))) #-200
-    await multitask(db.straight(-160), delayed(150, lambda: pd.action_left.run_angle(400, -100)))
+    await multitask(db.straight(-160), delayed(120, lambda: pd.action_left.run_angle(400, -100))) #delayed 150
     await pd.action_left.run_angle(500, 300)
     #await yaw(1) #0 (Stimmungsschwankungen)
     #await wait(50)
     await pd.action_left.run_angle(750, 50)
     db.settings(400, 300)
-    await multitask(db.straight(163), delayed(100, lambda:pd.action_left.run_angle(200, -210)))
+    await multitask(db.straight(163), delayed(100, lambda:pd.action_left.run_angle(200, -240))) # 200, -210
     db.settings(*FAST)
     await multitask(db.straight(-450), pd.action_left.run_angle(300, -95))
         
