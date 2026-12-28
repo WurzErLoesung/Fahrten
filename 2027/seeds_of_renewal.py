@@ -33,9 +33,9 @@ async def mission(pd, yaw):
     db.settings(*DRIVE)
 
     # ---------
-    await db.straight(300)
+    await db.straight(250)
     db.settings(*SLOW)
-    await db.straight(50)
+    await db.straight(100)
     await pd.action_right.run_angle(400, 260)
     await wait(500)
     await pd.action_right.run_angle(250, -250)
