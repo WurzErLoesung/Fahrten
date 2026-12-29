@@ -51,8 +51,8 @@ async def mission(pd, yaw):
     await yaw(90)
     await db.straight(425)
     await yaw(45)
-    db.settings(100, 100)
-    await db.straight(230) # 165 #scheiß ameise + fr diese ameise spinnt
+    db.settings(130, 130)
+    await db.straight(250) # 165 #scheiß ameise + fr diese ameise spinnt
     #await db.straight(-80)
     #db.settings(250, 250)
     #await db.straight(220)
