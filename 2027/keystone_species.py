@@ -34,7 +34,7 @@ async def mission(pd, yaw):
 
     # ---------
     await db.straight(300)
-    await yaw(-10) # -12
+    await yaw(-8) # -12
     db.settings(700,500)
     await multitask(db.straight(400), delayed(400, lambda: pd.action_right.run_angle(400, 520)))
     db.settings(*DRIVE)
