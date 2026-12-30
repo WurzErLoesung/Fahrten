@@ -1,6 +1,6 @@
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Button, Color
-from pybricks.tools import StopWatch, run_task, multitask, wait
+from pybricks.tools import Matrix, StopWatch, run_task, multitask, wait
 from pybricks.pupdevices import Motor
 
 from pupdevices import PupDevices
@@ -55,11 +55,12 @@ Color.LIGHTBLUE = Color(h=198, s=92, v=75)
 Color.WHITE = Color(h=176, s=13, v=93)
 Color.YELLOW = Color(h=52, s=79, v=81)
 Color.GREY = Color(h=195, s=43, v=45)
+Color.MAGENTA = Color(h=344, s=96, v=32)
 
 mission_colors = [
     Color.RED,
     Color.ORANGE,
-    Color.BLUE,
+    Color.MAGENTA,
     Color.LIGHTGREEN,
     Color.LIGHTBLUE,
     Color.WHITE,
@@ -75,7 +76,7 @@ MISSIONS = {
     Color.ORANGE: (drone_survey, 3, "Drone Survey", 90),
     Color.GREY: (forest_elder, 3, "Forest Elder", 0),
     Color.WHITE: (keystone_species, 3, "Keystone Species", 0),
-    Color.BLUE: (lucky_leaves, 3, "Lucky Leaves", 0),
+    Color.MAGENTA: (lucky_leaves, 3, "Lucky Leaves", 0),
     Color.LIGHTGREEN: (research_platform, 3, "Research Platform", 0),
     Color.RED: (rock, 3, "Rock", 0),
     Color.YELLOW: (seeds_of_renewal, 3, "Seeds of Renewal", 0),
@@ -93,6 +94,11 @@ HALT_TOLERANCE = {
     Color.LIGHTGREEN: 1500,  # Research Platform: Aufsatz hebt sich manchmal kurz
 }
 
+# Nach welcher Fahrt die Gesamtzeit am Display erscheint
+# None = sobald alle verfügbaren Fahrten mindestens einmal gefahren sind
+# oder Name der letzten Fahrt, z.B. "Across"
+LAST_MISSION = "Seeds of Renewal"
+
 # ========================================
 # HARDWARE INITIALISATION
 # ========================================
@@ -105,6 +111,12 @@ competition_timer.pause()
 competition_timer.reset()
 
 competition_seconds = 150
+
+# Gesamtzeit fürs Display, läuft in beiden Modi (ohne 150-s-Abbruch)
+total_timer = StopWatch()
+total_timer.pause()
+total_timer.reset()
+driven = set()  # Namen der schon gefahrenen Fahrten
 
 print(f"\n{'='*40}")
 print(f"System: {hub.system.name()}")
@@ -222,6 +234,40 @@ def prepare_mission(mission, heading):
         args.append(Yaw(hub, pd.right_motor, pd.left_motor, **mission.YAW_SLOW))
     return args
 
+# Ziffern 0-9 fürs Display (5 Zeilen mit je 5 Pixeln)
+DIGITS = [
+    "01110 01010 01010 01010 01110",
+    "00100 01100 00100 00100 01110",
+    "01110 00010 01110 01000 01110",
+    "01110 00010 01110 00010 01110",
+    "01010 01010 01110 00010 00010",
+    "01110 01000 01110 00010 01110",
+    "01110 01000 01110 01010 01110",
+    "01110 00010 00100 00100 00100",
+    "01110 01010 01110 01010 01110",
+    "01110 01010 01110 00010 01110",
+]
+
+def is_last_mission(name):
+    if LAST_MISSION is not None: return name == LAST_MISSION
+    for missions in (MISSIONS, FOLLOW_UPS):
+        for mission, countdown, other, heading in missions.values():
+            if mission is not None and other not in driven: return False
+    return True
+
+def show_total_time():
+    # Zeigt die Gesamtzeit in Sekunden, Ziffer für Ziffer, in Dauerschleife.
+    # Läuft im Hintergrund weiter, bis die nächste Fahrt startet.
+    total = total_timer.time()
+    print(f"Gesamtzeit: {total / 1000:.1f}s")
+    blank = Matrix([[0] * 5 for _ in range(5)])
+    frames = []
+    for digit in str(total // 1000):
+        image = Matrix([[int(pixel) * 100 for pixel in row] for row in DIGITS[int(digit)].split()])
+        frames += [image, image, image, blank]
+    frames += [blank, blank, blank]  # Pause vor der Wiederholung
+    hub.display.animate(frames, 250)
+
 def print_available_missions():
     print("Verfügbare Missionen:")
     print(f"{'='*40}")
@@ -280,6 +326,8 @@ async def run_mission(sensor_color, custom_countdown=None, follow_up=False):
 
         # Run mission
         print(f"Starte {name}...")
+        hub.display.off()
+        total_timer.resume()  # startet bei der ersten Fahrt, danach ohne Wirkung
         args = prepare_mission(mission, heading)
         tolerance = HALT_TOLERANCE.get(sensor_color, 200)
         result = await multitask(mission.mission(*args), module_halt(sensor_color, pd, tolerance), await_competition_time(), race=True)
@@ -301,6 +349,8 @@ async def run_mission(sensor_color, custom_countdown=None, follow_up=False):
     finally:
         stop_all_motors()
 
+    driven.add(name)
+    if is_last_mission(name): show_total_time()
     await play_mission_success()
     hub.light.on(Color(h=0, s=100, v=100))
 
@@ -342,6 +392,9 @@ def main_loop():
             run_task(await_buttons_pressed(Button.LEFT, Button.RIGHT))
             if Button.LEFT in hub.buttons.pressed():
                 competition_timer.resume()
+                driven.clear()
+                total_timer.reset()
+                total_timer.resume()
                 active_color = read_color()
                 print(f"Wettbewerbs-Timer gestartet: {competition_seconds} Sekunden")
                 run_task(run_mission(active_color, custom_countdown=0))
